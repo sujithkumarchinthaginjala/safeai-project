@@ -14,6 +14,16 @@ Open **http://127.0.0.1:3000**. The command installs the locked dependencies, ty
 
 After installation, use `npm test` for the tests or `npm run dev` for development with live updates.
 
+## Deploy to Netlify
+
+The repository includes [netlify.toml](netlify.toml) and a Netlify Functions v2 endpoint at `netlify/functions/api.ts` for `/api/*`:
+
+- **Build command:** `npm run build`
+- **Publish directory:** `dist`
+- **Functions directory:** `netlify/functions` (bundled with `esbuild`)
+
+Connect this repository in Netlify (or deploy with `netlify deploy --prod` after building) with no extra environment variables or API keys required.
+
 ![Service Pulse morning brief showing the Search regression, fleet totals and service ranking](docs/morning-brief.png)
 
 ## A 30-second walkthrough
