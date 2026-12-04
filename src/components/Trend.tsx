@@ -1,5 +1,14 @@
-import type { Brief } from '../server/usage';
-import { dateLabel, dates, rate } from './format';
+/**
+ * @file Weekly error-rate comparison SVG sparkline/line chart.
+ * @module components/Trend
+ *
+ * Plots daily error rates for the latest 7-day window against the prior 7-day
+ * window for the current focus service, breaking SVG paths across days with
+ * incomplete or missing report coverage.
+ */
+
+import type { Brief } from '../../server/services/usage';
+import { dateLabel, dates, rate } from '../utils/format';
 
 export function Trend({
   brief,

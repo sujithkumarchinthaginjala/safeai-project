@@ -1,3 +1,13 @@
+/**
+ * @file Usage ingestion, data-quality normalization, and brief aggregation engine.
+ * @module server/services/usage
+ *
+ * Cleans raw service-usage records (normalizing service IDs, deduplicating
+ * identical reports, quarantining conflicting regional versions, validating
+ * non-negative metrics, and recording calendar gaps) and computes fleet,
+ * category, or service-level briefs with week-over-week error-rate comparisons.
+ */
+
 export type Row = {
   date: string;
   service: string;

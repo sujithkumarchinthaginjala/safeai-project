@@ -1,6 +1,15 @@
+/**
+ * @file Unit tests for usage data cleaning and brief computation.
+ * @module tests/unit/usage
+ *
+ * Verifies identity normalization, deduplication, order-independent conflict
+ * quarantine, missing/invalid metric handling, zero-traffic rate semantics,
+ * and expected week-over-week metrics against `data/service-usage.json`.
+ */
+
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { buildBrief, cleanUsage, type Row } from '../server/usage';
+import { buildBrief, cleanUsage, type Row } from '../../server/services/usage';
 
 const row = (change: Partial<Row> = {}): Row => ({
   date: '2026-10-01',
@@ -60,7 +69,7 @@ describe('daily reports', () => {
 const supplied = cleanUsage(
   JSON.parse(
     readFileSync(
-      new URL('../data/service-usage.json', import.meta.url),
+      new URL('../../data/service-usage.json', import.meta.url),
       'utf8',
     ),
   ),

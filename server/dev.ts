@@ -1,3 +1,11 @@
+/**
+ * @file Development server entry point.
+ * @module server/dev
+ *
+ * Boots the Express API server and attaches Vite in middleware mode with HMR
+ * so backend routes and the React client run on the same origin during development.
+ */
+
 import { createServer } from 'vite';
 import { createApp } from './app';
 const app = createApp();

@@ -1,8 +1,17 @@
-import type { Brief } from '../server/usage';
-import { count, dateLabel, dates, money, rate } from './format';
+/**
+ * @file Core brief presentation components (`Focus`, `Metrics`, `ServiceTable`, `DailyTable`).
+ * @module components/Overview
+ *
+ * Renders the weekly priority callout alongside the comparison trend chart,
+ * period summary metric cards with report-coverage indicators, the ranked
+ * service overview table, and the newest-first daily evidence table.
+ */
+
+import type { Brief } from '../../server/services/usage';
+import type { PagedBrief } from '../../server/services/pagination';
+import { count, dateLabel, dates, money, rate } from '../utils/format';
 import { Trend } from './Trend';
 import { Pagination } from './Navigation';
-import type { PagedBrief } from '../server/pagination';
 
 export function Focus({
   brief: b,

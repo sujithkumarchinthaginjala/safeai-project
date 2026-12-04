@@ -1,7 +1,16 @@
+/**
+ * @file Client-side navigation, service directory, and pagination controls.
+ * @module components/Navigation
+ *
+ * Provides `queryFor` URL serialization, `ViewLink` SPA anchor navigation,
+ * the responsive `Directory` sidebar/mobile drawer grouped by service category,
+ * and `Pagination` controls for ranked service and daily evidence tables.
+ */
+
 import { useRef, type ReactNode } from 'react';
-import type { Catalog } from '../server/catalog';
-import type { Period } from '../server/usage';
-import type { PagedBrief } from '../server/pagination';
+import type { Catalog } from '../../server/services/catalog';
+import type { Period } from '../../server/services/usage';
+import type { PagedBrief } from '../../server/services/pagination';
 
 export type Destination = {
   service?: string;

@@ -1,8 +1,17 @@
+/**
+ * @file HTTP integration tests for the Express API routes.
+ * @module tests/integration/api
+ *
+ * Starts an ephemeral HTTP listener using `createApp()` and verifies
+ * `/api/catalog` grouping and metadata, `/api/usage` filtering and 400
+ * validation errors, category rollups, pagination, and page clamping.
+ */
+
 import { once } from 'node:events';
 import type { AddressInfo } from 'node:net';
 import type { Server } from 'node:http';
 import { afterAll, beforeAll, expect, it } from 'vitest';
-import { createApp } from '../server/app';
+import { createApp } from '../../server/app';
 
 let server: Server, base: string;
 beforeAll(async () => {
@@ -42,7 +51,7 @@ it.each([
 
 it('lists every observed service once with functional grouping and region metadata', async () => {
   const res = await fetch(base + '/api/catalog');
-  const groups: import('../server/catalog').Catalog = await res.json();
+  const groups: import('../../server/services/catalog').Catalog = await res.json();
   expect(groups).toHaveLength(4);
   const services = groups.flatMap((group) => group.services);
   expect(services).toHaveLength(8);
@@ -56,7 +65,7 @@ it('lists every observed service once with functional grouping and region metada
 const usage = async (query: string) =>
   (await (
     await fetch(base + '/api/usage?' + query)
-  ).json()) as import('../server/pagination').PagedBrief;
+  ).json()) as import('../../server/services/pagination').PagedBrief;
 it('limits category totals, coverage, and the weekly finding to group members', async () => {
   const [category, search, reports] = await Promise.all(
     [

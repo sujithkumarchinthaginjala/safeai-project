@@ -1,8 +1,17 @@
+/**
+ * @file Express application factory and HTTP API route handlers.
+ * @module server/app
+ *
+ * Loads and cleans the bundled usage snapshot on startup, builds the functional
+ * service catalog, validates query parameters (`service`, `category`, `period`,
+ * `page`), and exposes `GET /api/catalog` and `GET /api/usage`.
+ */
+
 import express from 'express';
 import { readFileSync } from 'node:fs';
-import { buildBrief, cleanUsage } from './usage';
-import { serviceCatalog } from './catalog';
-import { pageBrief } from './pagination';
+import { buildBrief, cleanUsage } from './services/usage';
+import { serviceCatalog } from './services/catalog';
+import { pageBrief } from './services/pagination';
 
 export function createApp(
   input: unknown = JSON.parse(

@@ -45,7 +45,7 @@ The original [challenge dataset](https://hiring.safeai.global/datasets/service-u
 
 ## Code and checks
 
-`server/usage.ts` cleans the input and computes the brief. `server/app.ts` validates HTTP filters and serves the result. React renders that response in `src/`. The client uses the server response type without importing the raw dataset. Express serves the built page and the API from the same origin.
+`server/services/usage.ts` cleans the input and computes the brief. `server/app.ts` validates HTTP filters and serves the result. React renders that response in `src/` (`src/components/`, `src/utils/`, `src/styles/`). The client uses the server response type without importing the raw dataset. Express serves the built page and the API from the same origin.
 
 Try `GET /api/usage?service=search&period=week`. Omit `service` for the fleet. Use `period=all` for the entire snapshot. Responses include totals, coverage, service comparisons, chart points, service-level daily evidence and quality notes. Unsupported service or period values return HTTP 400.
 

@@ -1,3 +1,12 @@
+/**
+ * @file Service catalog grouping and metadata builder.
+ * @module server/services/catalog
+ *
+ * Organizes observed service IDs into editorial functional categories
+ * (access, finance, discovery, delivery) alongside display names, descriptions,
+ * and sorted region lists, placing any unmapped services under `other`.
+ */
+
 // The source has no category field. These editorial labels organize the observed IDs.
 const definitions = [
   {

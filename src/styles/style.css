@@ -1,3 +1,9 @@
+/*
+ * Global stylesheet for Service Pulse.
+ * Defines typography, palette tokens, responsive layout grid, directory
+ * sidebar/drawer, weekly focus banner, metric cards, data tables, and dialogs.
+ */
+
 :root {
   font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
   color: #1c302a;

@@ -1,3 +1,12 @@
+/**
+ * @file Brief pagination helper.
+ * @module server/services/pagination
+ *
+ * Slices fleet/category service rankings (5 rows per page) or service-level
+ * daily evidence in newest-first order (7 rows per page), clamping oversized
+ * page numbers to the last valid page while preserving full-period summary totals.
+ */
+
 import type { Brief } from './usage';
 
 export function pageBrief(

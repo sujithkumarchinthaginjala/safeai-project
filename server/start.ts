@@ -1,3 +1,11 @@
+/**
+ * @file Production server entry point.
+ * @module server/start
+ *
+ * Starts the Express API server and serves the prebuilt Vite client bundle
+ * from `dist/` on `127.0.0.1` using `PORT` (default `3000`).
+ */
+
 import express from 'express';
 import { fileURLToPath } from 'node:url';
 import { createApp } from './app';

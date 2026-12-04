@@ -1,3 +1,11 @@
+/**
+ * @file Display formatting helpers for counts, percentages, currency, and UTC dates.
+ * @module utils/format
+ *
+ * Standardizes numeric and date presentation across brief cards, tables,
+ * and chart labels, rendering an em dash (`—`) for null/unavailable metrics.
+ */
+
 export const count = (n: number | null) =>
   n === null ? '—' : n.toLocaleString('en-US');
 export const rate = (n: number | null) =>
