@@ -1,6 +1,8 @@
 import express from 'express';
 import { readFileSync } from 'node:fs';
 import { buildBrief, cleanUsage } from './usage';
+import { serviceCatalog } from './catalog';
+import { pageBrief } from './pagination';
 
 export function createApp(
   input: unknown = JSON.parse(
@@ -11,10 +13,30 @@ export function createApp(
   ),
 ) {
   const data = cleanUsage(input);
+  const catalog = serviceCatalog(data.sources);
   const app = express();
   app.disable('x-powered-by');
+  app.get('/api/catalog', (_req, res) => {
+    res.json(catalog);
+  });
   app.get('/api/usage', (req, res) => {
-    const { service, period = 'week' } = req.query;
+    const { service, period = 'week', category, page } = req.query;
+    const group = catalog.find((g) => g.id === category);
+    if (category !== undefined && (!group || service !== undefined)) {
+      res
+        .status(400)
+        .json({ error: 'Choose one known category or one service.' });
+      return;
+    }
+    if (
+      page !== undefined &&
+      (typeof page !== 'string' ||
+        !/^[1-9]\d*$/.test(page) ||
+        !Number.isSafeInteger(Number(page)))
+    ) {
+      res.status(400).json({ error: 'Page must be a positive whole number.' });
+      return;
+    }
     if (period !== 'week' && period !== 'all') {
       res.status(400).json({ error: 'Choose a period of week or all.' });
       return;
@@ -24,14 +46,22 @@ export function createApp(
       (typeof service !== 'string' ||
         !data.sources.some((s) => s.service === service))
     ) {
-      res
-        .status(400)
-        .json({
-          error: 'Unknown service. Clear the filter to see all services.',
-        });
+      res.status(400).json({
+        error: 'Unknown service. Clear the filter to see all services.',
+      });
       return;
     }
-    res.json(buildBrief(data, service ?? null, period));
+    const brief = buildBrief(
+      data,
+      service ?? null,
+      period,
+      group?.services.map((s) => s.id),
+    );
+    res.json(
+      page === undefined
+        ? brief
+        : pageBrief(brief, Number(page), group?.id ?? null),
+    );
   });
   app.use('/api', (_req, res) => {
     res.status(404).json({ error: 'Unknown API route.' });

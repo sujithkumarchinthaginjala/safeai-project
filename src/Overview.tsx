@@ -1,13 +1,17 @@
 import type { Brief } from '../server/usage';
-import { count, dateLabel, dates, money, nameOf, rate } from './format';
+import { count, dateLabel, dates, money, rate } from './format';
 import { Trend } from './Trend';
+import { Pagination } from './Navigation';
+import type { PagedBrief } from '../server/pagination';
 
 export function Focus({
   brief: b,
   select,
+  focusName,
 }: {
   brief: Brief;
   select: (name: string) => void;
+  focusName: string;
 }) {
   const f = b.focus;
   const change = f?.delta ?? null;
@@ -18,8 +22,8 @@ export function Focus({
   const worsened = change !== null && change > 0;
   const title = f
     ? worsened
-      ? 'Investigate ' + nameOf(f.name)
-      : nameOf(f.name) + ' this week'
+      ? 'Investigate ' + focusName
+      : focusName + ' this week'
     : 'No service flagged';
   return (
     <section className="focus" aria-label="Weekly priority">
@@ -55,7 +59,7 @@ export function Focus({
         </p>
         {f && !b.service ? (
           <button className="focus-btn" onClick={() => select(f.name)}>
-            View {nameOf(f.name)}
+            View {focusName}
           </button>
         ) : (
           <span className="focus-date">
@@ -64,7 +68,7 @@ export function Focus({
           </span>
         )}
       </div>
-      <Trend brief={b} />
+      <Trend brief={b} focusName={focusName} />
     </section>
   );
 }
@@ -119,9 +123,11 @@ export function Metrics({ brief }: { brief: Brief }) {
 export function ServiceTable({
   brief,
   select,
+  onPage,
 }: {
-  brief: Brief;
+  brief: PagedBrief;
   select: (name: string) => void;
+  onPage: (page: number) => void;
 }) {
   return (
     <section className="panel" aria-labelledby="services-heading">
@@ -130,7 +136,7 @@ export function ServiceTable({
           <h2 id="services-heading">Service overview</h2>
           <p>Ranked by weekly change in error rate.</p>
         </div>
-        <span className="total">{brief.byService.length} services</span>
+        <span className="total">{brief.pagination.total} services</span>
       </div>
       <div
         className="scroll"
@@ -186,6 +192,7 @@ export function ServiceTable({
           </tbody>
         </table>
       </div>
+      <Pagination brief={brief} onPage={onPage} />
       <div className="footnote">
         ¹ Latest seven days versus the prior seven, in percentage points.{' '}
         {brief.byService.some(
@@ -211,15 +218,19 @@ function Delta({ value }: { value: number | null }) {
   );
 }
 
-export function DailyTable({ brief }: { brief: Brief }) {
+export function DailyTable({
+  brief,
+  onPage,
+}: {
+  brief: PagedBrief;
+  onPage: (page: number) => void;
+}) {
   return (
     <section className="panel" aria-labelledby="daily-heading">
       <div className="panel-head">
         <div>
           <h2 id="daily-heading">Daily evidence</h2>
-          <p>
-            {brief.service} · {dates(brief.start, brief.end)}
-          </p>
+          <p>Daily traffic, errors, latency and spend · Newest first</p>
         </div>
       </div>
       <div className="scroll" tabIndex={0} aria-label="Scrollable daily data">
@@ -239,7 +250,7 @@ export function DailyTable({ brief }: { brief: Brief }) {
             </tr>
           </thead>
           <tbody>
-            {[...brief.daily].reverse().map((d) => (
+            {brief.daily.map((d) => (
               <tr key={d.date}>
                 <th scope="row">{dateLabel(d.date)}</th>
                 <td>{count(d.requests)}</td>
@@ -252,9 +263,10 @@ export function DailyTable({ brief }: { brief: Brief }) {
           </tbody>
         </table>
       </div>
+      <Pagination brief={brief} onPage={onPage} />
       <div className="footnote">
-        — indicates an unavailable measurement. Daily p95 is shown for a single
-        reporting region.
+        Daily p95 is the time within which 95% of requests finished in a
+        reporting region. A dash indicates an unavailable measurement.
       </div>
     </section>
   );

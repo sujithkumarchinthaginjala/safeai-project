@@ -19,8 +19,10 @@ After installation, use `npm test` for the tests or `npm run dev` for developmen
 ## A 30-second walkthrough
 
 1. Read **Weekly focus**. Search rose from 13,495 failures out of 1,605,568 requests (17–23 Oct) to 42,156 out of 1,564,182 (24–30 Oct). Its error rate increased by 1.85 percentage points.
-2. Open **View Search**. The cards and daily evidence now cover that service. Copy the URL or refresh the page to keep the selection.
-3. Select **All 30 days**. Search spend has 29 usable daily values. Open **Data notes** to see why. Weekly comparisons always use the two most recent weeks and the chart labels both windows.
+2. Open **Search & reporting** in the service directory to see Search and Reports together. Open **Search** for the service brief. Its header identifies the category, raw ID and observed region. On a phone, **Browse services** opens the same directory.
+3. Select **All 30 days**. Search spend has 29 usable daily values. Open **Data notes** to see why. Page through the daily evidence in newest-first order. The URL keeps the service, period and page, and the cards keep their full-period totals.
+
+[View an example service brief with paginated daily evidence](docs/service-brief.png).
 
 ## How the numbers work
 
@@ -46,6 +48,8 @@ The original [challenge dataset](https://hiring.safeai.global/datasets/service-u
 `server/usage.ts` cleans the input and computes the brief. `server/app.ts` validates HTTP filters and serves the result. React renders that response in `src/`. The client uses the server response type without importing the raw dataset. Express serves the built page and the API from the same origin.
 
 Try `GET /api/usage?service=search&period=week`. Omit `service` for the fleet. Use `period=all` for the entire snapshot. Responses include totals, coverage, service comparisons, chart points, service-level daily evidence and quality notes. Unsupported service or period values return HTTP 400.
+
+`GET /api/catalog` returns functional groups, display names, service IDs and observed regions. The category labels and purpose descriptions are editorial interpretations of the IDs. New unmapped services appear under **Other services**. Use `?category=finance&page=1` on the usage endpoint for a category rollup, or `?service=search&period=all&page=2` for daily evidence. Choose either a category or a service. Paging returns up to five ranked services or seven daily records with the page count and row range. Out-of-range positive pages resolve to the last page. Omitting `page` preserves the original unpaged response and ordering.
 
 `npm test` covers normalization, duplicates, conflicting reports in either order, regional identity, missing values, zero traffic, weighted aggregation, filtering and the actual Search comparison. The route tests call a real HTTP listener. `npm run build` performs strict TypeScript checks before creating the production bundle.
 

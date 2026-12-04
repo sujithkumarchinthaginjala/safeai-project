@@ -196,16 +196,17 @@ export function buildBrief(
   data: Dataset,
   service: string | null,
   period: Period,
+  groupServices?: readonly string[],
 ) {
   const services = [...new Set(data.sources.map((s) => s.service))].sort();
-  const available = service ? [service] : services;
+  const available = service ? [service] : (groupServices ?? services);
   const weekStart = offset(data.last, -6),
     priorStart = offset(data.last, -13),
     priorEnd = offset(data.last, -7);
   const start =
     period === 'all' || data.first > weekStart ? data.first : weekStart;
-  const selected = data.rows.filter((r) => !service || r.service === service);
-  const sources = data.sources.filter((s) => !service || s.service === service);
+  const selected = data.rows.filter((r) => available.includes(r.service));
+  const sources = data.sources.filter((s) => available.includes(s.service));
   const rangeRows = selected.filter((r) => r.date >= start);
   const days = (utc(data.last) - utc(start)) / dayMs + 1;
   const summary = totals(rangeRows, days * sources.length);

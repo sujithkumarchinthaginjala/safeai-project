@@ -1,7 +1,13 @@
 import type { Brief } from '../server/usage';
-import { dateLabel, dates, nameOf, rate } from './format';
+import { dateLabel, dates, rate } from './format';
 
-export function Trend({ brief }: { brief: Brief }) {
+export function Trend({
+  brief,
+  focusName,
+}: {
+  brief: Brief;
+  focusName: string;
+}) {
   const { trend, focus } = brief;
   if (!focus || !trend.length) return null;
   const maximum = Math.max(
@@ -32,13 +38,13 @@ export function Trend({ brief }: { brief: Brief }) {
   return (
     <figure className="trend">
       <figcaption>
-        {nameOf(focus.name)} error rate <span>Daily · % of requests</span>
+        {focusName} error rate <span>Daily · % of requests</span>
       </figcaption>
       <svg
         viewBox="0 0 356 111"
         role="img"
         aria-label={
-          nameOf(focus.name) +
+          focusName +
           ' daily error rate, latest week compared with previous week'
         }
       >

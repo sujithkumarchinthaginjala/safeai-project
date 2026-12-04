@@ -6,7 +6,6 @@ export const money = (n: number | null) =>
   n === null
     ? '—'
     : n.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
-export const nameOf = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 export const dateLabel = (iso: string, year = false) =>
   new Intl.DateTimeFormat('en-GB', {
     day: 'numeric',
